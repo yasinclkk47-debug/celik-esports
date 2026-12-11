@@ -3,81 +3,117 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ÇELİK ESPORTS</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#080d19;
- color:white;
- font-family:Arial,sans-serif;
-}
-header{
- background:#101b31;
- padding:22px;
- text-align:center;
- border-bottom:2px solid #087bff;
-}
-h1{color:#1685ff;margin:0}
-.subtitle{color:#aabbd3}
-.container{padding:20px}
-.card{
- background:#14233c;
- padding:20px;
- border-radius:15px;
- margin:16px 0;
- border:1px solid #263e61;
-}
-h2{color:#2993ff}
-button{
- background:#087bff;
- color:white;
- border:0;
- padding:14px;
- border-radius:9px;
- width:100%;
- font-size:16px;
- font-weight:bold;
-}
-.status{color:#42e69b}
-footer{text-align:center;color:#8294ae;padding:25px}
+body{margin:0;background:#080d19;color:white;font-family:Arial}
+header{text-align:center;padding:25px;background:#111d35;border-bottom:2px solid #00bfff}
+h1{color:#00bfff}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:15px}
+button{padding:12px;background:#142642;color:white;border:1px solid #00bfff;border-radius:8px}
+main{max-width:650px;margin:auto;padding:15px}
+.panel{background:#111d35;padding:20px;margin:15px 0;border-radius:12px}
+h2{color:#00bfff}
+input,select{width:100%;padding:13px;margin:8px 0;border-radius:7px;border:1px solid #456080;background:#080d19;color:white}
+.action{background:#0077aa;width:100%;margin-top:10px}
+.page[hidden]{display:none}
+small{color:#b8c9e8}
+footer{text-align:center;padding:25px;color:#8293ad}
 </style>
 </head>
 <body>
+
 <header>
 <h1>ÇELİK ESPORTS</h1>
-<p class="subtitle">Mobil Oyun ve Turnuva Platformu</p>
+<p>Oyunun gücü, takımın ruhu!</p>
 </header>
 
-<div class="container">
-<div class="card">
-<h2>Hoş Geldin Oyuncu!</h2>
-<p>ÇELİK ESPORTS dünyasına katıl.</p>
-<button onclick="alert('Üyelik sistemi yakında!')">
-Oyuncu Ol
-</button>
-</div>
+<nav>
+<button onclick="showPage('home')">Ana Sayfa</button>
+<button onclick="showPage('register')">Oyuncu Kaydı</button>
+<button onclick="showPage('tournaments')">Turnuvalar</button>
+<button onclick="showPage('teams')">Takımlar</button>
+<button onclick="showPage('ranking')">Sıralama</button>
+</nav>
 
-<div class="card">
-<h2>🏆 Turnuvalar</h2>
-<p>Yaklaşan turnuvaları burada keşfet.</p>
-<p class="status">Turnuva sistemi hazırlanıyor.</p>
-</div>
+<main>
 
-<div class="card">
-<h2>👥 Takımlar</h2>
-<p>Kendi takımını oluştur ve arkadaşlarınla yarış.</p>
+<section id="home" class="page">
+<div class="panel">
+<h2>Hoş Geldin!</h2>
+<p>ÇELİK ESPORTS topluluğuna katıl.</p>
+<p>PUBG Mobile turnuvaları ve takım sistemi yakında burada.</p>
+<button class="action" onclick="showPage('register')">Oyuncu Kaydı Oluştur</button>
 </div>
+</section>
 
-<div class="card">
-<h2>📊 Sıralama</h2>
-<p>Oyuncu sıralaması yakında burada!</p>
-</div>
-</div>
+<section id="register" class="page" hidden>
+<div class="panel">
+<h2>Oyuncu Kayıt Ekranı</h2>
+<form onsubmit="registerPlayer(event)">
+<label>Oyuncu takma adı</label>
+<input id="nickname" type="text" maxlength="20" placeholder="Oyuncu adın" required>
 
-<footer>
-© 2026 ÇELİK ESPORTS
-</footer>
+<label>Oyun</label>
+<select id="game">
+<option>PUBG Mobile</option>
+</select>
+
+<label>Oyun rolün</label>
+<select id="role">
+<option>Assault</option>
+<option>Sniper</option>
+<option>Support</option>
+<option>IGL</option>
+</select>
+
+<button class="action" type="submit">Önizleme Oluştur</button>
+</form>
+<p id="result"></p>
+<small>Bu şimdilik deneme ekranıdır. Bilgiler sunucuya gönderilmez veya gerçek hesap oluşturulmaz.</small>
+</div>
+</section>
+
+<section id="tournaments" class="page" hidden>
+<div class="panel">
+<h2>Turnuvalar</h2>
+<p>Yeni turnuvalar yakında duyurulacak.</p>
+</div>
+</section>
+
+<section id="teams" class="page" hidden>
+<div class="panel">
+<h2>Takımlar</h2>
+<p>Takım sistemi hazırlanıyor.</p>
+</div>
+</section>
+
+<section id="ranking" class="page" hidden>
+<div class="panel">
+<h2>Oyuncu Sıralaması</h2>
+<p>Sıralama sistemi hazırlanıyor.</p>
+</div>
+</section>
+
+</main>
+
+<footer>© 2026 ÇELİK ESPORTS</footer>
+
+<script>
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.hidden=true);
+ document.getElementById(id).hidden=false;
+}
+function registerPlayer(event){
+ event.preventDefault();
+ const name=document.getElementById('nickname').value.trim();
+ const game=document.getElementById('game').value;
+ const role=document.getElementById('role').value;
+ document.getElementById('result').textContent=
+ "Kayıt önizlemesi: "+name+" | "+game+" | "+role;
+}
+</script>
+
 </body>
 </html>
