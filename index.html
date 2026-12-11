@@ -1,65 +1,16 @@
 
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ÇELİK ESPORTS</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d19;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:22px;background:#111d35;border-bottom:2px solid #00bfff}
-h1,h2{color:#00bfff}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:14px}
-button{padding:12px;background:#142642;color:white;border:1px solid #00bfff;border-radius:8px;cursor:pointer}
-main{max-width:650px;margin:auto;padding:15px}
-.panel{background:#111d35;padding:20px;margin:15px 0;border-radius:12px}
-input,select{width:100%;padding:13px;margin:9px 0;border-radius:7px;border:1px solid #456080;background:#080d19;color:white}
-.action{background:#0077aa;width:100%;margin-top:12px}
-.page[hidden],.result[hidden]{display:none}
-.result{background:#0b2940;padding:14px;margin-top:15px;border-radius:8px;overflow-wrap:anywhere}
-small{color:#b8c9e8;line-height:1.5}
-footer{text-align:center;padding:25px;color:#8293ad}
-</style>
-</head>
-<body>
-
-<header>
-<h1>ÇELİK ESPORTS</h1>
-<p>Oyunun gücü, takımın ruhu!</p>
-</header>
-
-<nav>
-<button onclick="showPage('home')">Ana Sayfa</button>
-<button onclick="showPage('register')">Oyuncu Kaydı</button>
-<button onclick="showPage('tournaments')">Turnuvalar</button>
-<button onclick="showPage('teams')">Takımlar</button>
-<button onclick="showPage('ranking')">Sıralama</button>
-</nav>
-
-<main>
-
-<section id="home" class="page">
-<div class="panel">
-<h2>Hoş Geldin!</h2>
-<p>ÇELİK ESPORTS topluluğuna katıl.</p>
-<p>PUBG Mobile turnuvaları ve takım sistemi.</p>
-<button class="action" onclick="showPage('register')">Oyuncu Kaydı Oluştur</button>
-</div>
-</section>
-
-<section id="register" class="page" hidden>
-<div class="panel">
-<h2>Oyuncu Kaydı</h2>
-<form onsubmit="registerPlayer(event)">
 <label>Oyuncu takma adı</label>
-<input id="nickname" maxlength="20" placeholder="Oyun adını yaz" required>
+<input id="nickname" type="text" placeholder="Oyun adını yaz" required>
 
 <label>PUBG Mobile ID (UID)</label>
-<input id="playerId" inputmode="numeric" pattern="[0-9]{5,20}" maxlength="20" placeholder="PUBG ID numaranı yaz" required>
+<input id="playerId" type="text" inputmode="numeric"
+placeholder="PUBG ID numaranı yaz"
+pattern="[0-9]{5,20}" required>
 
 <label>Oyun</label>
-<select id="game"><option>PUBG Mobile</option></select>
+<select id="game">
+<option>PUBG Mobile</option>
+</select>
 
 <label>Oyun rolün</label>
 <select id="role">
@@ -69,103 +20,13 @@ footer{text-align:center;padding:25px;color:#8293ad}
 <option>IGL</option>
 </select>
 
-<button class="action" type="submit">Oyuncu Önizlemesi Oluştur</button>
-</form>
-<div id="playerResult" class="result" hidden></div>
-</div>
-</section>
+<button type="button" onclick="
+document.getElementById('result').textContent =
+'Oyuncu: '+document.getElementById('nickname').value+
+' | PUBG ID: '+document.getElementById('playerId').value+
+' | PUBG Mobile | '+document.getElementById('role').value;
+">
+Önizleme Oluştur
+</button>
 
-<section id="teams" class="page" hidden>
-<div class="panel">
-<h2>Takım Oluştur</h2>
-<form onsubmit="createTeam(event)">
-<label>Takım adı</label>
-<input id="teamName" maxlength="25" placeholder="Takımının adını yaz" required>
-
-<label>Takım kaptanının oyun adı</label>
-<input id="captain" maxlength="20" placeholder="Kaptanın oyun adı" required>
-
-<label>Takım açıklaması</label>
-<input id="teamDescription" maxlength="100" placeholder="Takımını tanıt">
-
-<button class="action" type="submit">Takım Önizlemesi Oluştur</button>
-</form>
-<div id="teamResult" class="result" hidden></div>
-</div>
-
-<div class="panel">
-<h2>Takıma Katıl</h2>
-<p>Takım koduyla katılma sistemi hazırlanıyor.</p>
-<input id="joinCode" placeholder="Takım kodu">
-<button class="action" type="button" onclick="joinPreview()">Katılma Talebi Önizle</button>
-<div id="joinResult" class="result" hidden></div>
-</div>
-</section>
-
-<section id="tournaments" class="page" hidden>
-<div class="panel">
-<h2>Turnuvalar</h2>
-<p>PUBG Mobile turnuvaları yakında burada.</p>
-</div>
-</section>
-
-<section id="ranking" class="page" hidden>
-<div class="panel">
-<h2>Sıralama</h2>
-<p>Oyuncu ve takım sıralaması hazırlanıyor.</p>
-</div>
-</section>
-
-</main>
-
-<footer>© 2026 ÇELİK ESPORTS</footer>
-
-<script>
-function showPage(id){
- document.querySelectorAll('.page').forEach(p=>p.hidden=true);
- document.getElementById(id).hidden=false;
- window.scrollTo(0,0);
-}
-
-function showResult(id,title,details){
- const box=document.getElementById(id);
- box.replaceChildren();
- const heading=document.createElement('h3');
- heading.textContent=title;
- const text=document.createElement('p');
- text.textContent=details;
- box.append(heading,text);
- box.hidden=false;
-}
-
-function registerPlayer(event){
- event.preventDefault();
- showResult('playerResult','Oyuncu Önizlemesi',
- 'Oyuncu: '+document.getElementById('nickname').value+
- ' | PUBG ID: '+document.getElementById('playerId').value+
- ' | Oyun: '+document.getElementById('game').value+
- ' | Rol: '+document.getElementById('role').value);
-}
-
-function createTeam(event){
- event.preventDefault();
- showResult('teamResult','Takım Önizlemesi',
- 'Takım: '+document.getElementById('teamName').value+
- ' | Kaptan: '+document.getElementById('captain').value+
- ' | Açıklama: '+(document.getElementById('teamDescription').value||'Belirtilmedi'));
-}
-
-function joinPreview(){
- const code=document.getElementById('joinCode').value.trim();
- if(!code){
-  alert('Lütfen takım kodunu yaz.');
-  return;
- }
- showResult('joinResult','Katılma Talebi Önizlemesi',
- 'Girdiğin takım kodu: '+code+
- '. Gerçek katılma sistemi henüz etkin değil.');
-}
-</script>
-
-</body>
-</html>
+<p id="result"></p>
