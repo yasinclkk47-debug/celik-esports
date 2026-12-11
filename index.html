@@ -7,18 +7,43 @@
 <title>ÇELİK ESPORTS</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d19;color:white;font-family:Arial}
-header{text-align:center;padding:25px;background:#111d35;border-bottom:2px solid #00bfff}
-h1{color:#00bfff}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:15px}
-button{padding:12px;background:#142642;color:white;border:1px solid #00bfff;border-radius:8px}
+body{
+ margin:0;background:#080d19;color:white;
+ font-family:Arial,sans-serif
+}
+header{
+ text-align:center;padding:24px 12px;
+ background:#111d35;border-bottom:2px solid #00bfff
+}
+h1,h2{color:#00bfff}
+nav{
+ display:flex;flex-wrap:wrap;justify-content:center;
+ gap:8px;padding:14px
+}
+button{
+ padding:12px;background:#142642;color:white;
+ border:1px solid #00bfff;border-radius:8px;
+ cursor:pointer
+}
 main{max-width:650px;margin:auto;padding:15px}
-.panel{background:#111d35;padding:20px;margin:15px 0;border-radius:12px}
-h2{color:#00bfff}
-input,select{width:100%;padding:13px;margin:8px 0;border-radius:7px;border:1px solid #456080;background:#080d19;color:white}
-.action{background:#0077aa;width:100%;margin-top:10px}
+.panel{
+ background:#111d35;padding:20px;
+ margin:15px 0;border-radius:12px
+}
+input,select{
+ width:100%;padding:13px;margin:9px 0;
+ border-radius:7px;border:1px solid #456080;
+ background:#080d19;color:white
+}
+.action{
+ background:#0077aa;width:100%;margin-top:12px
+}
 .page[hidden]{display:none}
-small{color:#b8c9e8}
+small{color:#b8c9e8;line-height:1.5}
+#result{
+ background:#0b2940;padding:14px;
+ border-radius:8px;overflow-wrap:anywhere
+}
 footer{text-align:center;padding:25px;color:#8293ad}
 </style>
 </head>
@@ -43,17 +68,29 @@ footer{text-align:center;padding:25px;color:#8293ad}
 <div class="panel">
 <h2>Hoş Geldin!</h2>
 <p>ÇELİK ESPORTS topluluğuna katıl.</p>
-<p>PUBG Mobile turnuvaları ve takım sistemi yakında burada.</p>
-<button class="action" onclick="showPage('register')">Oyuncu Kaydı Oluştur</button>
+<p>PUBG Mobile turnuvaları ve takım sistemi burada gelişiyor.</p>
+<button class="action" onclick="showPage('register')">
+Oyuncu Kaydı Oluştur
+</button>
 </div>
 </section>
 
 <section id="register" class="page" hidden>
 <div class="panel">
 <h2>Oyuncu Kayıt Ekranı</h2>
+
 <form onsubmit="registerPlayer(event)">
+
 <label>Oyuncu takma adı</label>
-<input id="nickname" type="text" maxlength="20" placeholder="Oyuncu adın" required>
+<input id="nickname" type="text"
+maxlength="20" placeholder="Oyun adını yaz"
+required>
+
+<label>PUBG Mobile ID</label>
+<input id="playerId" type="text"
+inputmode="numeric" maxlength="20"
+placeholder="Oyuncu ID numaranı yaz"
+pattern="[0-9]{5,20}" required>
 
 <label>Oyun</label>
 <select id="game">
@@ -68,24 +105,33 @@ footer{text-align:center;padding:25px;color:#8293ad}
 <option>IGL</option>
 </select>
 
-<button class="action" type="submit">Önizleme Oluştur</button>
+<button class="action" type="submit">
+Kayıt Önizlemesi Oluştur
+</button>
 </form>
-<p id="result"></p>
-<small>Bu şimdilik deneme ekranıdır. Bilgiler sunucuya gönderilmez veya gerçek hesap oluşturulmaz.</small>
+
+<div id="result" hidden></div>
+
+<small>
+Bu aşama yalnızca deneme amaçlıdır.
+Bilgiler sunucuya gönderilmez ve gerçek oyuncu
+kaydı oluşturulmaz. Gerçek kayıt sistemi sonraki
+aşamada kurulacaktır.
+</small>
 </div>
 </section>
 
 <section id="tournaments" class="page" hidden>
 <div class="panel">
 <h2>Turnuvalar</h2>
-<p>Yeni turnuvalar yakında duyurulacak.</p>
+<p>Turnuva sistemi hazırlanıyor.</p>
 </div>
 </section>
 
 <section id="teams" class="page" hidden>
 <div class="panel">
 <h2>Takımlar</h2>
-<p>Takım sistemi hazırlanıyor.</p>
+<p>Takım oluşturma ve katılma sistemi hazırlanıyor.</p>
 </div>
 </section>
 
@@ -102,16 +148,36 @@ footer{text-align:center;padding:25px;color:#8293ad}
 
 <script>
 function showPage(id){
- document.querySelectorAll('.page').forEach(p=>p.hidden=true);
+ document.querySelectorAll('.page').forEach(page=>{
+  page.hidden=true;
+ });
  document.getElementById(id).hidden=false;
+ window.scrollTo(0,0);
 }
+
 function registerPlayer(event){
  event.preventDefault();
+
  const name=document.getElementById('nickname').value.trim();
+ const playerId=document.getElementById('playerId').value.trim();
  const game=document.getElementById('game').value;
  const role=document.getElementById('role').value;
- document.getElementById('result').textContent=
- "Kayıt önizlemesi: "+name+" | "+game+" | "+role;
+
+ const result=document.getElementById('result');
+ result.replaceChildren();
+
+ const title=document.createElement('h3');
+ title.textContent='Oyuncu Önizlemesi';
+
+ const details=document.createElement('p');
+ details.textContent=
+ 'Oyuncu: '+name+
+ ' | ID: '+playerId+
+ ' | Oyun: '+game+
+ ' | Rol: '+role;
+
+ result.append(title,details);
+ result.hidden=false;
 }
 </script>
 
